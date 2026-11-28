@@ -3,13 +3,13 @@
 importer="animation_library"
 importer_version=1
 type="AnimationLibrary"
-uid="uid://dgltym6fp38vl"
-path="res://godot/imported/Goalkeeper Catch(1).fbx-673d13b7f684d6722fc74c59d39c7d13.res"
+uid="uid://bbsli17227ue6"
+path="res://godot/imported/Goalkeeper Catch(2).fbx-73742d77f6abf8c7b0538e113a848608.res"
 
 [deps]
 
-source_file="res://player/animations/Goalkeeper Catch(1).fbx"
-dest_files=["res://godot/imported/Goalkeeper Catch(1).fbx-673d13b7f684d6722fc74c59d39c7d13.res"]
+source_file="res://player/animations/Goalkeeper Catch(2).fbx"
+dest_files=["res://godot/imported/Goalkeeper Catch(2).fbx-73742d77f6abf8c7b0538e113a848608.res"]
 
 [params]
 
@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "mixamo_com": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://player/animations/gk_catch2.tres",
+"save_to_file/fallback_path": "res://player/animations/gk_catch4.tres",
 "save_to_file/keep_custom_tracks": "",
-"save_to_file/path": "uid://cl5deilrer13v",
+"save_to_file/path": "uid://dlccda2yy2wt7",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,

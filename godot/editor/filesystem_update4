@@ -1,9 +1,4 @@
-res://player/animations/tpose.tres
+res://player/animations/gk_catch4.tres
 res://scenes/world.tscn
 res://ground/football_pitch.gdshader
-res://player/player.gd
 res://scenes/simple_move.gd
-res://player/PowerBar.tscn
-res://cameras/camera_vertical.gd
-res://player/animations/gk_catch.tres
-res://ball/ball.gd

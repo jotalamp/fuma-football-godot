@@ -92,15 +92,19 @@ func _process(delta: float) -> void:
 	
 	var speed := Vector2(velocity.x, velocity.z).length()
 		
-	if Input.is_action_just_pressed( controller().getAction("Shoot") ):
-		stateMachine.travel("Kick_05")
-	elif speed < 0.01:
-		currentState = State.STATE_IDLE
-		stateMachine.travel("Idle_12")
-	elif speed < 5.0:
-		stateMachine.travel("Jog_02")
+	if stateMachine.get_current_node() == "Kick_02":
+		pass
 	else:
-		stateMachine.travel("FastRun")
+		if speed < 0.01:
+			currentState = State.STATE_IDLE
+			stateMachine.travel("Idle_01")
+		elif speed < 5.0:
+			stateMachine.travel("Jog_02")
+		else:
+			stateMachine.travel("FastRun")
+		
+	if Input.is_action_just_pressed( controller().getAction("Shoot") ):
+		stateMachine.travel("Kick_02")
 	
 	if stateMachine.get_current_node() == "Jog_02":
 		animationTree.advance( speed * delta )
@@ -108,9 +112,9 @@ func _process(delta: float) -> void:
 		animationTree.advance( 0.2*speed * delta )
 	elif stateMachine.get_current_node() == "Gk_catch":
 		animationTree.advance( 2.0 * delta )
-	elif stateMachine.get_current_node() == "Kick_05":
+	elif stateMachine.get_current_node() == "Kick_02":
 		#animationTree.root_motion_track = "Armature/Skeleton3D:mixamorig5_Hips"
-		animationTree.advance( delta )
+		animationTree.advance( 2.0*delta )
 	else:
 		animationTree.advance(speed * delta)
 	#animationTree.advance(delta)
@@ -177,8 +181,8 @@ func _physics_process(delta):
 	#direction = pos_delta
 		
 	# Handle Jump.
-	if is_on_floor() and Input.is_action_just_pressed("C1_Shoot"):
-			velocity.y = JUMP_VELOCITY
+	#if is_on_floor() and Input.is_action_just_pressed("C1_Shoot"):
+	#	velocity.y = JUMP_VELOCITY
 
 	var dir2 = %Ball.global_position - global_position
 	direction.y = 0
