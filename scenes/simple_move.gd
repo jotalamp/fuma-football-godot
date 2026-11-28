@@ -18,7 +18,7 @@ extends CharacterBody3D
 @export var IK2 : SkeletonIK3D
 @export var Hips : PhysicalBone3D
 
-const SPEED = 5.0
+const SPEED = 6.0
 const JUMP_VELOCITY = 5
 
 enum State { STATE_IDLE, STATE_DRIBBLE, STATE_PREPARE_TO_KICK, STATE_KICK }
@@ -86,30 +86,30 @@ func _process(delta: float) -> void:
 	var animationTree = %AnimationTree
 	var stateMachine = animationTree.get("parameters/playback")
 	
-	var tf = get_global_transform()
-	var right_normal = tf.basis.x
+	#var tf = get_global_transform()
+	#var right_normal = tf.basis.x
 	#animationTree.root_motion_track = ""
 	
 	var speed := Vector2(velocity.x, velocity.z).length()
 		
 	if Input.is_action_just_pressed( controller().getAction("Shoot") ):
-		stateMachine.travel("Gk_catch")
-	elif speed < 0.2:
+		stateMachine.travel("Kick_05")
+	elif speed < 0.01:
 		currentState = State.STATE_IDLE
 		stateMachine.travel("Idle_12")
 	elif speed < 5.0:
 		stateMachine.travel("Jog_02")
-	#else:
-		#stateMachine.travel("FastRun")
+	else:
+		stateMachine.travel("FastRun")
 	
 	if stateMachine.get_current_node() == "Jog_02":
 		animationTree.advance( speed * delta )
 	elif stateMachine.get_current_node() == "FastRun":
-		animationTree.advance( speed * delta )
+		animationTree.advance( 0.2*speed * delta )
 	elif stateMachine.get_current_node() == "Gk_catch":
 		animationTree.advance( 2.0 * delta )
 	elif stateMachine.get_current_node() == "Kick_05":
-		animationTree.root_motion_track = "Armature/Skeleton3D:mixamorig5_Hips"
+		#animationTree.root_motion_track = "Armature/Skeleton3D:mixamorig5_Hips"
 		animationTree.advance( delta )
 	else:
 		animationTree.advance(speed * delta)
@@ -165,7 +165,7 @@ func _physics_process(delta):
 	
 	var gk_pos = global_position
 	var goal_pos = Vector3(-54,0,0)
-	var ball_gk_dist = (ball_pos - gk_pos).length()
+	var _ball_gk_dist = (ball_pos - gk_pos).length()
 	var ball_distance_from_goal = (goal_pos-ball_pos).length()/55.0
 	var target_pos = (0.2*ball_future_pos+0.8*goal_pos)
 	if target_pos.x < -54.0:
@@ -268,7 +268,7 @@ func _physics_process(delta):
 	if( targetAngle < 0.0 ):
 		targetAngle += 2.0 * PI
 	
-	var currentAngle = rotation.y + PI
+	var currentAngle = rotation.y + 0*PI
 	var deltaAngle = targetAngle - currentAngle
 	
 	if deltaAngle > PI:
@@ -280,18 +280,20 @@ func _physics_process(delta):
 		#rotate_y( 0.0005 * input.length() * deltaPosition2D.length() * deltaPosition2D.length() * (deltaAngle*abs(deltaAngle)));
 	
 	if input.length() > 0.2:
-		rotation.y = targetAngle
+		rotation.y += 20.0 * deltaAngle * delta
+		
+	#rotation.y = targetAngle
 	
-	if input.length() > 0.2:
-		velocity.x = -input.y * SPEED
-		velocity.z = -input.x * SPEED
+	if input.length() > 0.01:
+		velocity.x = -cos(rotation.y) * maxSpeed
+		velocity.z = +sin(rotation.y) * maxSpeed
 	else:
-		velocity.x = 0#move_toward(velocity.x, 0, SPEED)
-		velocity.z = 0#move_toward(velocity.z, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.z = move_toward(velocity.z, 0, SPEED)
 	
-	var tf = get_global_transform()
-	var vel = self.get_platform_velocity()
-	var right_normal = tf.basis.x
+	#var tf = get_global_transform()
+	#var vel = self.get_platform_velocity()
+	#var right_normal = tf.basis.x
 	#get the orthogonal velocity vector
 	#var right_vel = right_normal.dot(vel) * right_normal
 	#apply_central_impulse( - mass * right_vel );
