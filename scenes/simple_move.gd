@@ -233,8 +233,8 @@ func _physics_process(delta):
 	
 	input = inputDirection2D
 	
-	var inputAngle = atan2( input.y, input.x )
-	%Arrow.rotation = Vector3( %Arrow.rotation.x, inputAngle - rotation.y, %Arrow.rotation.z )
+	var _inputAngle = atan2( input.y, input.x )
+	#%Arrow.rotation = Vector3( %Arrow.rotation.x, inputAngle - rotation.y, %Arrow.rotation.z )
 		
 	# AI
 	var deltaPosition3D = position - ( %Ball.position + %Ball.linear_velocity * delta  )

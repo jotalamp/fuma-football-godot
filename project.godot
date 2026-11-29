@@ -166,12 +166,14 @@ right={
 
 [physics]
 
-common/physics_ticks_per_second=120
+common/physics_ticks_per_second=240
 common/max_physics_steps_per_frame=100
 3d/physics_engine="Jolt Physics"
-jolt_physics_3d/simulation/soft_body_point_radius=0.03
-jolt_physics_3d/simulation/continuous_cd_movement_threshold=0.1
-jolt_physics_3d/simulation/continuous_cd_max_penetration=0.01
+jolt_physics_3d/simulation/soft_body_point_radius=0.3
+jolt_physics_3d/simulation/continuous_cd_max_penetration=0.0
+jolt_physics_3d/simulation/body_pair_contact_cache_distance_threshold=0.01
+jolt_physics_3d/simulation/body_pair_contact_cache_angle_threshold=0.05235987755982989
+jolt_physics_3d/limits/max_linear_velocity=60.0
 jolt_physics_3d/limits/max_angular_velocity=78.5398
 3d/default_linear_damp=0.01
 3d/default_angular_damp=0.01

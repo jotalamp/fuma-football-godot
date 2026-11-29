@@ -55,7 +55,7 @@ func _process(delta):
 				( 0.1 + 1.3 * shootPowerFactor * maxShootPower ) * 
 				Vector3( 
 					player_direction_3d.x, 
-					( 0.2 + nearestPlayer.controller().getShootHeight() ) * 0.4 * shootPowerFactor, 
+					( 0.4 + 0.5*nearestPlayer.controller().getShootHeight() ) * 0.4 * shootPowerFactor, 
 					player_direction_3d.z 
 				).normalized() + 0.5 * nearestPlayer.linear_velocity);
 		
@@ -105,9 +105,9 @@ func _integrate_forces(state):
 	if reset:
 		#state.set_transform(_initial_transform)
 		#transform = nearestPlayer.global_transform
-		transform = %Player2.global_transform
+		transform = %Player.global_transform
 		#transform.origin += 2.0 * transform.basis.z + Vector3.UP
-		transform.origin += -2.0 * transform.basis.x + Vector3.UP
+		transform.origin += 2.0 * transform.basis.z + Vector3.UP
 		if Input.is_action_pressed("CursorChange"):
 			state.set_transform(_initial_transform)
 		else:

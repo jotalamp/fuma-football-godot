@@ -1,4 +1,10 @@
-res://player/animations/gk_catch4.tres
 res://scenes/world.tscn
 res://ground/football_pitch.gdshader
+res://ball/ball.gd
+res://cameras/camera_vertical.gd
 res://scenes/simple_move.gd
+res://goal/football_goal.tscn
+res://goal/goal.gd
+res://scoreboard/scoreboard.gd
+res://Team/team_datas.gd
+res://Team/team.gd
