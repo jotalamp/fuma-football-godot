@@ -283,6 +283,7 @@ func _process(delta):
 	if stateMachine.get_current_node() == "Jog_02":
 		animationTree.advance( jogAnimationSpeed * linear_velocity.dot(right_normal) * delta )
 	elif stateMachine.get_current_node() == "FastRun":
+		animationTree.root_motion_track = ""
 		animationTree.advance( 0.05 * linear_velocity.dot(right_normal) * delta )
 	elif stateMachine.get_current_node() == "Kick_05":
 		animationTree.root_motion_track = "Armature/Skeleton3D:mixamorig5_Hips"

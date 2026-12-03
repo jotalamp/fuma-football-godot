@@ -35,6 +35,7 @@ func _process(_delta):
 	timeNow = int(Time.get_unix_time_from_system()*1000)
 	var timeElapsed = timeNow - timeStart
 	timeElapsed /= 1000 # milliseconds to seconds
+	@warning_ignore("integer_division") 
 	var minutes = timeElapsed / 60
 	var seconds = timeElapsed % 60
 	

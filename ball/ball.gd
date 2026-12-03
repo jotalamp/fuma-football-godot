@@ -4,9 +4,9 @@ var _initial_transform
 @export var maxShootPower : float
 var shooting = false
 var prepareToShoot = false
-var reset
 
 @onready var players = $"/root/Root/TeamHome"
+@onready var resetTimer = $"/root/Root/Scoreboard/ResetTimer"
 @export var nearestPlayer : Player
 
 @export var magnusForceFactor = 0.3
@@ -17,8 +17,11 @@ var reset
 
 var collision_force : Vector3 = Vector3.ZERO
 
+enum ResetState { NO_RESET, RESET_TO_CENTER, RESET_TO_PLAYER }
+var currentResetState = ResetState.NO_RESET
+
 func _ready():
-	reset = false
+	currentResetState = ResetState.NO_RESET
 	#shootPowerBar.value = 0.0
 	_initial_transform = self.global_transform
 
@@ -87,7 +90,7 @@ func _process(delta):
 			var impulseDirection = -0.5*linear_velocity
 			apply_central_impulse( delta * impulseDirection );
 			
-func _physics_process(delta):
+func _physics_process(_delta):
 	if position.y < 0.23:
 		linear_damp = 0.32
 		angular_damp = 0.32
@@ -95,34 +98,37 @@ func _physics_process(delta):
 		linear_damp = 0.9 * 0.12
 		angular_damp = 0.1 * 0.09
 	# magnus force
-	apply_central_force( 10.0 * magnusForceFactor * delta * angular_velocity.cross(linear_velocity) )
+	apply_central_force( 0.0001*magnusForceFactor * angular_velocity.cross(linear_velocity) * linear_velocity.length())
 	
 
 func _integrate_forces(state):
 	if Input.is_action_just_pressed("reset"):
-		reset = true
+		pass
+		currentResetState = ResetState.RESET_TO_PLAYER
 		
-	if reset:
-		#state.set_transform(_initial_transform)
-		#transform = nearestPlayer.global_transform
-		transform = %Player.global_transform
-		#transform.origin += 2.0 * transform.basis.z + Vector3.UP
-		transform.origin += 2.0 * transform.basis.z + Vector3.UP
-		if Input.is_action_pressed("CursorChange"):
-			state.set_transform(_initial_transform)
-		else:
+	if Input.is_action_just_pressed("reset") and Input.is_action_pressed("CursorChange"):
+		currentResetState = ResetState.RESET_TO_CENTER
+
+	match currentResetState:
+		ResetState.RESET_TO_PLAYER:
+			#transform = nearestPlayer.global_transform
+			transform = %Player.global_transform
+			transform.origin += 2.0 * transform.basis.z + Vector3.UP
 			state.set_transform(transform)
-		linear_velocity = Vector3()
-		reset = false
+			linear_velocity = Vector3()
+			resetTimer.stop()
+			currentResetState = ResetState.NO_RESET
+		
+		ResetState.RESET_TO_CENTER:
+			state.set_transform(_initial_transform)
+			linear_velocity = Vector3()
+			resetTimer.stop()
+			currentResetState = ResetState.NO_RESET
 		
 	collision_force = Vector3.ZERO
 	
 	for i in range(state.get_contact_count()):
 		collision_force += state.get_contact_impulse(i) * state.get_contact_local_normal(i)
-
-func _on_ResetTimer_timeout():
-	reset = true
-	$"/root/Root/Referee/WhistleSound".play()
 
 func _on_body_shape_entered(_body_rid: RID, body: Node, _body_shape_index: int, _local_shape_index: int) -> void:
 	if collision_force.length() > 0.5:
@@ -135,3 +141,8 @@ func _on_body_shape_entered(_body_rid: RID, body: Node, _body_shape_index: int, 
 			$KickAndBounceSound.volume_db = 1.9 * collision_force.length()
 			$KickAndBounceSound.play()
 		pass
+
+
+func _on_reset_timer_timeout() -> void:
+		currentResetState = ResetState.RESET_TO_CENTER
+		#$"/root/Root/Referee/WhistleSound".play()

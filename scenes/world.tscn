@@ -2627,7 +2627,7 @@ tracks/0/loop_wrap = true
 tracks/0/keys = PackedFloat32Array(0, 1, -0.187129, 1.31145, -85.1708, 0.0333333, 1, -0.187129, 1.31145, -85.1708, 0.0666667, 1, 0.0720865, 0.29381, -84.5317, 0.1, 1, -0.346483, -1.2542, -83.5088, 0.133333, 1, -0.947441, -1.63118, -84.6317, 0.166667, 1, -1.41473, -0.550578, -86.4713, 0.2, 1, -1.39915, -0.460438, -86.8613, 0.233333, 1, -1.03938, -1.11254, -86.2296, 0.266667, 1, -0.832919, -2.66198, -85.2954, 0.3, 1, -0.641959, -3.52258, -85.3223, 0.333333, 1, -0.269494, -3.2529, -85.5456, 0.366667, 1, 0.12406, -3.59837, -84.9667, 0.4, 1, 0.637209, -2.38575, -86.5794, 0.433333, 1, 1.33524, -1.02654, -87.0193, 0.466667, 1, 1.55654, 0.354198, -87.0726, 0.5, 1, 1.00647, 0.965059, -85.8639, 0.533333, 1, 0.22192, 1.01202, -84.8702, 0.566667, 1, -0.187134, 1.31145, -85.1708)
 tracks/1/type = "rotation_3d"
 tracks/1/imported = true
-tracks/1/enabled = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Armature/Skeleton3D:mixamorig5_Hips")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
@@ -54237,6 +54237,7 @@ centered = false
 
 [node name="ResetTimer" type="Timer" parent="Scoreboard" unique_id=1543841962]
 unique_name_in_owner = true
+wait_time = 3.0
 
 [node name="Timer" type="Timer" parent="Scoreboard" unique_id=2056262720]
 unique_name_in_owner = true
@@ -54310,7 +54311,7 @@ angular_damp_mode = 1
 script = ExtResource("2_71j4m")
 maxShootPower = 11.0
 nearestPlayer = NodePath("../TeamHome/Player")
-magnusForceFactor = 0.06
+magnusForceFactor = 1.0
 shootHeightFactor = 2.9
 shootSpinFactor = 1.0
 
@@ -54465,7 +54466,7 @@ physics_material_override = SubResource("PhysicsMaterial_lakw3")
 continuous_cd = true
 contact_monitor = true
 linear_damp_mode = 1
-linear_damp = 1.1
+linear_damp = 2.0
 angular_damp_mode = 1
 angular_damp = 15.0
 script = ExtResource("13_xo05s")
@@ -54496,67 +54497,67 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 
 [node name="Skeleton3D" parent="TeamHome/Player/Animations/Armature" index="0"]
 bones/0/position = Vector3(-0.225599, 0.803213, -85.9622)
 bones/0/rotation = Quaternion(-0.719531, -0.0688875, 0.0825137, 0.686091)
-bones/1/rotation = Quaternion(-0.049267184, -0.004322247, 0.004420366, 0.99876654)
-bones/2/rotation = Quaternion(-0.00044157024, -0.03074231, 0.00800173, 0.99949527)
-bones/3/rotation = Quaternion(-0.0009409669, -0.030591859, 0.007999601, 0.9994995)
-bones/4/rotation = Quaternion(0.022442013, 0.020051667, -0.026794096, 0.9991878)
-bones/5/rotation = Quaternion(-0.030783098, 0.017388437, -0.028361201, 0.99897236)
-bones/7/rotation = Quaternion(-0.5164632, -0.45161027, 0.6202127, -0.38032913)
-bones/8/rotation = Quaternion(0.4591653, 0.1592914, 0.092247605, 0.86907077)
+bones/1/rotation = Quaternion(-0.053128436, -0.0021741034, 0.00013045272, 0.9985854)
+bones/2/rotation = Quaternion(-0.003769571, -0.018054912, -0.0016628032, 0.9998285)
+bones/3/rotation = Quaternion(-0.0038077962, -0.018001756, -0.0016475046, 0.99982935)
+bones/4/rotation = Quaternion(0.03811296, 0.015003429, -0.011049821, 0.9990997)
+bones/5/rotation = Quaternion(-0.015063191, 0.0134164505, -0.013579803, 0.99970436)
+bones/7/rotation = Quaternion(-0.48313278, -0.47691858, 0.62526673, -0.38493255)
+bones/8/rotation = Quaternion(0.44889638, 0.15338159, 0.022946436, 0.8800225)
 bones/9/position = Vector3(1.6619697e-06, 27.7219, 1.54078e-05)
-bones/9/rotation = Quaternion(0.026692327, -0.001490492, 0.2625697, 0.9645427)
-bones/10/rotation = Quaternion(0.10558699, 0.10989234, -0.17757696, 0.9722353)
-bones/11/rotation = Quaternion(0.15797293, -0.044112537, 0.12932424, 0.9779438)
-bones/12/rotation = Quaternion(0.0037007527, 0.0117988475, -0.07570153, 0.99705386)
-bones/13/rotation = Quaternion(-0.025511477, -0.0018518777, 0.09214267, 0.99541724)
-bones/15/rotation = Quaternion(0.19009438, 0.0065131024, 0.02739385, 0.98136204)
-bones/16/rotation = Quaternion(0.19820473, -0.0003779382, -0.03279751, 0.97961175)
+bones/9/rotation = Quaternion(0.027316479, -0.0014877903, 0.26871374, 0.9628315)
+bones/10/rotation = Quaternion(0.09767535, 0.13297828, -0.16946186, 0.971627)
+bones/11/rotation = Quaternion(0.15809952, -0.044413954, 0.13217276, 0.9775287)
+bones/12/rotation = Quaternion(0.0044982815, 0.017268617, -0.0818343, 0.99648625)
+bones/13/rotation = Quaternion(-0.025054945, -0.0019812426, 0.08719328, 0.99587435)
+bones/15/rotation = Quaternion(0.17114642, 0.0043446063, 0.03933193, 0.98445064)
+bones/16/rotation = Quaternion(0.2644142, -0.00056391215, -0.042397402, 0.9634767)
 bones/17/position = Vector3(-0.003708, 3.12807, -1.9787399e-07)
-bones/17/rotation = Quaternion(0.06978827, 9.5655945e-05, -0.013087539, 0.997476)
-bones/19/rotation = Quaternion(0.23764189, 0.009312863, 0.015472362, 0.9711849)
-bones/20/rotation = Quaternion(0.10237035, -1.1883676e-05, -0.019172927, 0.9945616)
-bones/21/rotation = Quaternion(0.1253667, 0.00038961758, -0.017759787, 0.99195147)
-bones/23/rotation = Quaternion(0.2822759, 0.00207717, 0.015093664, 0.95921236)
-bones/24/rotation = Quaternion(0.09052051, 8.5555024e-05, -0.015230978, 0.99577814)
-bones/25/rotation = Quaternion(0.09420557, -6.0402686e-05, -0.012682231, 0.99547195)
+bones/17/rotation = Quaternion(0.10768215, 0.00025140305, -0.018608997, 0.99401116)
+bones/19/rotation = Quaternion(0.22649884, 0.0070178634, 0.025343055, 0.97365636)
+bones/20/rotation = Quaternion(0.16573663, -6.844851e-05, -0.028374406, 0.9857619)
+bones/21/rotation = Quaternion(0.12923682, 0.0004007341, -0.018323932, 0.99144435)
+bones/23/rotation = Quaternion(0.28167838, -2.091378e-05, 0.022440942, 0.95924646)
+bones/24/rotation = Quaternion(0.121987626, 0.00012308364, -0.020251712, 0.992325)
+bones/25/rotation = Quaternion(0.09624518, -6.120733e-05, -0.013008461, 0.9952727)
 bones/26/position = Vector3(0.00672221, 2.41622, -1.0430799e-06)
-bones/27/rotation = Quaternion(0.29102376, 0.015078379, -0.022776825, 0.9563259)
+bones/27/rotation = Quaternion(0.35059953, 0.016979333, -0.026394239, 0.9359995)
 bones/28/position = Vector3(0.0114716, 2.69011, -8.9694777e-07)
-bones/28/rotation = Quaternion(0.08721456, 0.0029271028, 0.019042132, 0.9960033)
+bones/28/rotation = Quaternion(0.14487606, 0.0049533076, 0.009807582, 0.9893888)
 bones/29/rotation = Quaternion(0.066474415, 0.00015601506, -0.010832905, 0.9977293)
-bones/31/rotation = Quaternion(0.54222995, -0.45571524, 0.5474887, 0.44560796)
+bones/31/rotation = Quaternion(0.5258918, -0.46433026, 0.5630524, 0.436815)
 bones/32/position = Vector3(1.00235e-06, 13.2967, -1.4207099e-06)
-bones/32/rotation = Quaternion(0.49083745, -0.1376526, -0.11557348, 0.8525099)
+bones/32/rotation = Quaternion(0.50610054, -0.15879765, -0.056854345, 0.845821)
 bones/33/position = Vector3(-4.1563453e-08, 27.7288, 5.43985e-06)
-bones/33/rotation = Quaternion(0.021892177, 0.001714951, -0.21890523, 0.97549903)
+bones/33/rotation = Quaternion(0.023362005, 0.0017089009, -0.2336011, 0.9720503)
 bones/34/position = Vector3(5.8675405e-06, 21.2617, 1.25161e-05)
-bones/34/rotation = Quaternion(0.008388229, -0.04254021, 0.17454082, 0.9836948)
-bones/35/rotation = Quaternion(0.1620245, -0.09290052, -0.028423848, 0.9819927)
-bones/36/rotation = Quaternion(0.022397252, -0.043191884, -0.064398, 0.9967376)
-bones/37/rotation = Quaternion(-0.030604936, -0.002597105, -0.026239362, 0.9991838)
-bones/39/rotation = Quaternion(0.059831705, -0.0040366203, -0.006270753, 0.9981807)
-bones/40/rotation = Quaternion(0.28312618, 8.714199e-05, 0.041746534, 0.9581737)
+bones/34/rotation = Quaternion(0.0036715185, -0.046977162, 0.16168387, 0.985717)
+bones/35/rotation = Quaternion(0.16451706, -0.08991222, -0.03189333, 0.9817499)
+bones/36/rotation = Quaternion(0.023138857, -0.046376687, -0.060024098, 0.99685055)
+bones/37/rotation = Quaternion(-0.03043441, -0.002533431, -0.024051592, 0.9992442)
+bones/39/rotation = Quaternion(0.06310676, -0.0044698436, -0.0028244043, 0.9979928)
+bones/40/rotation = Quaternion(0.31280822, 9.887669e-05, 0.045791134, 0.94871193)
 bones/41/position = Vector3(0.00796342, 3.04046, -5.2842497e-06)
-bones/41/rotation = Quaternion(0.084561035, -0.00019190562, 0.010928418, 0.9963584)
-bones/43/rotation = Quaternion(0.08651125, -0.0067921802, 0.007714778, 0.9961978)
+bones/41/rotation = Quaternion(0.0828441, -0.0001885922, 0.010692742, 0.9965052)
+bones/43/rotation = Quaternion(0.13294904, -0.010855249, 0.017348189, 0.9909116)
 bones/44/position = Vector3(-0.00910521, 3.52729, -7.5232583e-07)
-bones/44/rotation = Quaternion(0.21720168, -0.00013999645, 0.03337654, 0.975556)
-bones/45/rotation = Quaternion(0.063566156, 0.009904122, 0.005928501, 0.99791086)
-bones/47/rotation = Quaternion(0.18708673, -0.0047343555, -0.004327332, 0.98232245)
-bones/48/rotation = Quaternion(0.15674411, -7.643921e-05, 0.024081066, 0.9873456)
-bones/49/rotation = Quaternion(0.080870226, 0.011795586, 0.0112870075, 0.9965909)
-bones/51/rotation = Quaternion(0.26856112, -0.014554032, 0.020205703, 0.9629408)
-bones/52/rotation = Quaternion(0.15353635, 0.00013787669, 0.025459627, 0.98781496)
-bones/53/rotation = Quaternion(0.07928394, -0.00010768953, 0.012959795, 0.9967679)
-bones/55/rotation = Quaternion(0.05018621, 0.036522653, 0.9965965, -0.05424933)
-bones/56/rotation = Quaternion(-0.13327806, -0.08941583, 0.0052970904, 0.9870227)
-bones/57/rotation = Quaternion(0.53953445, -0.064293355, -0.01600484, 0.8393526)
+bones/44/rotation = Quaternion(0.22288568, -0.00014594206, 0.03415259, 0.9742462)
+bones/45/rotation = Quaternion(0.054603335, 0.01552124, 0.004915363, 0.9983755)
+bones/47/rotation = Quaternion(0.22126234, -0.0072199972, 0.0039740056, 0.97517955)
+bones/48/rotation = Quaternion(0.15402243, -7.4669755e-05, 0.023682283, 0.9877835)
+bones/49/rotation = Quaternion(0.07330875, 0.018056639, 0.010556305, 0.99709)
+bones/51/rotation = Quaternion(0.30068904, -0.017668061, 0.028117869, 0.9531439)
+bones/52/rotation = Quaternion(0.12983894, 9.328505e-05, 0.022098245, 0.9912889)
+bones/53/rotation = Quaternion(0.06364633, -5.3555945e-05, 0.010734999, 0.99791485)
+bones/55/rotation = Quaternion(0.027180256, 0.075866885, 0.99612767, -0.03514722)
+bones/56/rotation = Quaternion(-0.1793535, -0.08337077, 0.0013901887, 0.9802448)
+bones/57/rotation = Quaternion(0.5689637, -0.08101094, 0.041892603, 0.8172898)
 bones/58/position = Vector3(-3.451214e-08, 16.3923, 6.80703e-07)
-bones/58/rotation = Quaternion(0.28632858, -0.022167008, 0.00658105, 0.9578525)
-bones/60/rotation = Quaternion(-0.07918021, 0.09957617, 0.9914359, 0.029497944)
-bones/61/rotation = Quaternion(-0.23698214, 0.055854686, 0.008674716, 0.96986836)
-bones/62/rotation = Quaternion(0.59292006, 0.10731847, -0.090811916, 0.79289454)
-bones/63/rotation = Quaternion(0.28121963, 0.028808385, -0.008388819, 0.9591743)
+bones/58/rotation = Quaternion(0.2857665, -0.022076521, 0.00657741, 0.95802236)
+bones/60/rotation = Quaternion(-0.11079787, 0.07355764, 0.9902524, 0.04139362)
+bones/61/rotation = Quaternion(-0.14302342, 0.046388704, 0.0054733288, 0.9886165)
+bones/62/rotation = Quaternion(0.5385844, 0.09283136, -0.04396668, 0.8362871)
+bones/63/rotation = Quaternion(0.2817406, 0.028891074, -0.008389966, 0.9590188)
 
 [node name="LookAtModifier3D" type="LookAtModifier3D" parent="TeamHome/Player/Animations/Armature/Skeleton3D" index="0" unique_id=403635077]
 transform = Transform3D(100, 3.35283e-19, 2.77556e-13, -2.77556e-13, -4.37114e-06, 100, 1.21324e-20, -100, -4.37114e-06, 3900, -1.08247e-11, 4.73162e-19)
@@ -54607,10 +54608,10 @@ active = false
 influence = 0.0
 
 [node name="RightFoot" type="PhysicalBone3D" parent="TeamHome/Player/Animations/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1689893399]
-transform = Transform3D(-0.7124987, -0.69002765, -0.12730843, -0.11760648, -0.061429948, 0.9911584, -0.6917473, 0.7211714, -0.037382968, -0.5536728, -0.053605832, 0.24962544)
+transform = Transform3D(-0.66114354, -0.7433875, -0.101312675, -0.0975172, -0.048744332, 0.9940394, -0.74389493, 0.6670824, -0.04026607, -0.54442596, -0.047611058, 0.18884991)
 joint_type = 3
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12699398, -0.31356812, -0.0072086565)
-body_offset = Transform3D(99.62207, 6.108906, 6.188699, -6.5155067, 99.569244, 6.601345, -5.7585635, -6.9793806, 99.58994, 14.611572, 30.441895, -2.2019043)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12699597, -0.31356803, -0.0072089564)
+body_offset = Transform3D(99.62204, 6.1090508, 6.188648, -6.5155144, 99.56929, 6.6013165, -5.758563, -6.979391, 99.58992, 14.611816, 30.441895, -2.201889)
 mass = 0.1
 can_sleep = false
 bone_name = "mixamorig5_RightToeBase"
@@ -54632,10 +54633,10 @@ mesh = SubResource("SphereMesh_munwf")
 skeleton = NodePath("../RightFootCollision")
 
 [node name="LeftFoot" type="PhysicalBone3D" parent="TeamHome/Player/Animations/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=693441076]
-transform = Transform3D(-0.8909744, 0.4108617, -0.1932801, -0.16771828, 0.097770594, 0.98097473, 0.42194206, 0.9064401, -0.018202078, 0.21165466, 0.05284003, 0.09136569)
+transform = Transform3D(-0.9254884, 0.3389945, -0.16897912, -0.14712295, 0.08937045, 0.9850725, 0.34903592, 0.9365338, -0.032837447, 0.23251724, 0.041342344, 0.09049153)
 joint_type = 3
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08317363, 0.027320853, -0.037684124)
-body_offset = Transform3D(98.72089, -13.0817795, 9.116791, 13.027327, 99.14081, 1.1895325, -9.193981, 0.013339996, 99.5765, -7.51001, -3.7473145, 4.5167847)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08316623, 0.027321225, -0.037684195)
+body_offset = Transform3D(98.720894, -13.0817375, 9.116751, 13.027313, 99.1408, 1.1895416, -9.193979, 0.013338566, 99.57648, -7.5092773, -3.7472534, 4.5167236)
 mass = 0.1
 bone_name = "mixamorig5_LeftToeBase"
 joint_constraints/angular_limit_enabled = false
@@ -54656,10 +54657,10 @@ mesh = SubResource("SphereMesh_munwf")
 skeleton = NodePath("../LeftFootCollision")
 
 [node name="RightLowerLeg" type="PhysicalBone3D" parent="TeamHome/Player/Animations/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1666902831]
-transform = Transform3D(-0.7633513, -0.120517604, -0.63464195, 0.16754407, -0.9857605, -0.014328533, -0.62387806, -0.11726819, 0.77267355, -0.18839645, 0.46674913, 0.03982702)
+transform = Transform3D(-0.78511435, -0.07763967, -0.61446536, 0.15533915, -0.98508483, -0.07401121, -0.5995543, -0.15355776, 0.7854647, -0.17674255, 0.46095416, 0.026857998)
 visible = false
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035137836, 0.0008813477, -0.00917804)
-body_offset = Transform3D(99.022896, 8.713001, 10.896275, -7.781578, 99.3166, -8.699173, -11.579536, 7.766054, 99.0235, 3.5717773, -0.44080162, 0.4951172)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03513799, 0.0008799677, -0.009175493)
+body_offset = Transform3D(99.02292, 8.712969, 10.896282, -7.7815685, 99.31662, -8.699179, -11.579563, 7.766055, 99.0235, 3.5717773, -0.4406433, 0.49487305)
 mass = 0.2
 bone_name = "mixamorig5_RightLeg"
 
@@ -54674,10 +54675,10 @@ visible = false
 mesh = SubResource("CapsuleMesh_ts3gi")
 
 [node name="PhysicalBone3D" type="PhysicalBone3D" parent="TeamHome/Player/Animations/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=50415328]
-transform = Transform3D(-0.9963115, -0.08180882, 0.025901254, 0.061657447, -0.89241517, -0.44698274, 0.059681803, -0.44373703, 0.89416754, 0.04858017, 0.4727723, 0.15803838)
+transform = Transform3D(-0.9988684, -0.041707527, 0.022856144, 0.028385501, -0.90840465, -0.41712755, 0.038159985, -0.41600674, 0.9085605, 0.060070038, 0.46646607, 0.13554963)
 joint_type = 1
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0467476, 0.013695615, -0.020517088)
-body_offset = Transform3D(99.410706, 10.585161, 2.353939, -10.833699, 97.88153, 17.3737, -0.46513462, -17.526314, 98.451126, 4.550537, -1.4905396, 2.2382202)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04675982, 0.013694742, -0.020516219)
+body_offset = Transform3D(99.41067, 10.585152, 2.3539329, -10.833694, 97.8815, 17.373709, -0.46513057, -17.526318, 98.4511, 4.551758, -1.4906006, 2.2381134)
 mass = 0.2
 bone_name = "mixamorig5_LeftLeg"
 joint_constraints/bias = 0.3
@@ -56482,11 +56483,11 @@ shape = SubResource("CapsuleShape3D_1v02h")
 debug_color = Color(0.87, 0, 0.87, 1)
 
 [node name="Physical Bone mixamorig5_LeftFoot" type="PhysicalBone3D" parent="TeamHome/Player2/Armature/Skeleton3D" unique_id=1511107698]
-transform = Transform3D(-91.846924, 13.714991, -37.09537, 38.776855, 49.678375, -77.64303, 7.7796245, -85.696945, -50.94618, -62.631004, 4.82959, -7.835788)
+transform = Transform3D(-91.846924, 13.714989, -37.09537, 38.776855, 49.678375, -77.64302, 7.7796245, -85.696945, -50.94617, -122.04487, 4.82959, -7.83605)
 collision_layer = 2
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.79847556, 0.11379632, -0.23065586)
-body_offset = Transform3D(100.00051, 0.0033159256, -0.010280609, -0.010414124, -0.0017127991, -100.00011, -0.0034456253, 100.00007, -0.0018262863, 79.845215, -23.07373, -11.3828125)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.344172, 0.19527978, -0.4510543)
+body_offset = Transform3D(100.00051, 0.0033140182, -0.010276794, -0.010414124, -0.0017166138, -100.00011, -0.0034456253, 100.00007, -0.0018305779, 134.4126, -45.11914, -19.533447)
 bone_name = "mixamorig5_LeftFoot"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -57327,6 +57328,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100000000, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0.5, 5)
 use_collision = true
 
+[connection signal="timeout" from="Scoreboard/ResetTimer" to="Ball" method="_on_reset_timer_timeout"]
 [connection signal="body_shape_entered" from="Ball" to="." method="_on_ball_body_shape_entered"]
 [connection signal="body_shape_entered" from="Ball" to="Ball" method="_on_body_shape_entered"]
 

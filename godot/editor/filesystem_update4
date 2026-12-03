@@ -1,10 +1,8 @@
-res://scenes/world.tscn
-res://ground/football_pitch.gdshader
-res://ball/ball.gd
-res://cameras/camera_vertical.gd
-res://scenes/simple_move.gd
 res://goal/football_goal.tscn
+res://ground/football_pitch.gdshader
 res://goal/goal.gd
+res://goal/goal_counter_area.gd
+res://ball/ball.gd
+res://scenes/world.tscn
+res://player/player.gd
 res://scoreboard/scoreboard.gd
-res://Team/team_datas.gd
-res://Team/team.gd
