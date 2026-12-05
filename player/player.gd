@@ -15,7 +15,6 @@ class_name Player
 @export var IK : SkeletonIK3D
 @export var IK2 : SkeletonIK3D
 
-#var ragdoll : ActiveRagdoll
 var superCancelValue = 0.0 # 0.0: no super cancel - 1.0: full super cancel
 var maxForce = 5.0 * mass * 6.0 # m/s2 = N
 var direction = Vector2()
@@ -156,16 +155,18 @@ func isNearestPlayerToBall():
 	
 func _physics_process(delta):
 	
+	# Increase max speed when pressing run button
 	maxSpeed = 4.5 + 4.5 * Input.get_action_strength("C1_Run")
 	
+	# Super Cancel value
 	superCancelValue = Input.get_action_strength("SuperCancelValue")
 	
 	currentCamera = $"/root/Root/Cameras".currentCamera()
 	
-	# Game controller
+	# Game controller input
 	var input = Vector2( Input.get_joy_axis(controllerIDNumber-1, JOY_AXIS_LEFT_X), -Input.get_joy_axis(controllerIDNumber-1, JOY_AXIS_LEFT_Y) )
 	
-	# Keyboard
+	# Keyboard input
 	if playerID == 1:
 		if Input.is_action_pressed("ui_up"):
 			input = Vector2( 0.0, +1.0 )
@@ -177,11 +178,14 @@ func _physics_process(delta):
 		elif Input.is_action_pressed("ui_right"):
 			input += Vector2( +1.0, 0.0 )
 		
+	# Direction where player moves when moving joystick up
 	var cameraForward = currentCamera.transform.basis.z.normalized()
 	
+	# Movement depends on camera direction
 	inputDirection3D = -cameraForward * input.y - cameraForward.cross(Vector3.UP) * input.x
 	inputDirection2D =  Vector2( -inputDirection3D.z, -inputDirection3D.x )
 	
+	# Direction where player is facing
 	direction = -get_global_transform().basis.x
 	
 	input = inputDirection2D
@@ -189,35 +193,40 @@ func _physics_process(delta):
 	var inputAngle = atan2( input.y, input.x )
 	$"./Arrow".rotation = Vector3( $"./Arrow".rotation.x, inputAngle - rotation.y, $"./Arrow".rotation.z )
 		
-	# AI
-	var deltaPosition3D = position - ( ball.position + ball.linear_velocity * delta  )
+	var ballFuturePosition = ball.position + ball.linear_velocity * delta
+	var deltaPosition3D = position - ballFuturePosition
 	var deltaPosition2D = Vector2(deltaPosition3D.z,deltaPosition3D.x)
-	
-	if (
-			isNearestPlayerToBall() 
-			and abs( ball.position.z ) < 50.0
-			and not controller().isSuperCancelPressed()
-			and deltaPosition2D.length() < ballLockRange
-			and deltaPosition2D.length() > 0.7
-	):
-		if ( ( currentState == State.STATE_PREPARE_TO_KICK ) or ( currentState == State.STATE_KICK ) ):
-			input = 3.0 * deltaPosition2D
-		else:
-			currentState = State.STATE_DRIBBLE
-
-			var r = deltaPosition2D.normalized().dot(inputDirection2D.normalized())
-			
-			if ( deltaPosition2D.length() < 0.6 ) and ( inputDirection2D.length() < 0.3 ):
-				#input = Vector2.ZERO
-				pass
-			elif r > 0.0: # input direction similar to direction to ball
-				input = lerp( deltaPosition2D, inputDirection2D, 0.1 )
-			else: # input direction opposite to direction to ball
-				input = lerp( deltaPosition2D, -0.1*inputDirection2D.normalized(), 0.2 )
-	else:
-		input = inputDirection2D
 		
-	direction = -get_global_transform().basis.x
+	# AI
+	#
+	#if (
+			##isNearestPlayerToBall() 
+			##and abs( ball.position.z ) < 50.0
+			##false
+			##and 
+			#not controller().isSuperCancelPressed()
+			#and deltaPosition2D.length() < ballLockRange
+			#and deltaPosition2D.length() > 0.7
+	#):
+		#if ( ( currentState == State.STATE_PREPARE_TO_KICK ) or ( currentState == State.STATE_KICK ) ):
+			#input = 3.0 * deltaPosition2D
+		#else:
+			#currentState = State.STATE_DRIBBLE
+#
+			#var r = deltaPosition2D.normalized().dot(inputDirection2D.normalized())
+			#
+			#if ( deltaPosition2D.length() < 0.3 ) and ( inputDirection2D.length() < 0.3 ):
+				##input = Vector2.ZERO
+				#pass
+			#elif r > 0.0: # input direction similar to direction to ball
+				#input = lerp( deltaPosition2D, inputDirection2D, 0.6 )
+			#else: # input direction opposite to direction to ball
+				#input = lerp( deltaPosition2D, -inputDirection2D.normalized(), 1.0 )
+	#else:
+		
+	input = inputDirection2D
+		
+	#direction = -get_global_transform().basis.x
 	
 	var targetAngle = atan2( input.y, input.x )
 	
@@ -232,16 +241,16 @@ func _physics_process(delta):
 	elif deltaAngle < -PI:
 		deltaAngle += 2.0 * PI
 	
-	if deltaPosition2D.length() > 0.1:
-		apply_torque( 0.0005 * input.length() * deltaPosition2D.length() * deltaPosition2D.length() * mass * maxTurningTorque * (deltaAngle*abs(deltaAngle)-0.*angular_velocity.y) * Vector3.UP / ( linear_velocity.length() + 1.0 ) );
+	#if deltaPosition2D.length() > 0.1:
+	apply_torque( 0.001 * input.length() * mass * maxTurningTorque * (deltaAngle*abs(deltaAngle)) * Vector3.UP / ( linear_velocity.length() + 1.0 ) );
 	
-	if deltaAngle > 0.5 * PI:
-		apply_central_force( 0.001*-abs(deltaAngle) * mass * maxForce * input.length() * Vector3( sin( rotation.y ), 0.0, cos( rotation.y ) ));
+	#if deltaAngle > 0.5 * PI:
+		#apply_central_force( -0.001*abs(deltaAngle) * mass * maxForce * input.length() * Vector3( sin( rotation.y ), 0.0, cos( rotation.y ) ));
 	
-	if( linear_velocity.length() < maxSpeed and deltaPosition2D.length() > 0.8):
-		apply_central_force( 0.001*mass * maxForce * (input.length()*(2.0+deltaPosition2D.length())) * Vector3( sin( rotation.y ), 0.0, cos( rotation.y ) ));
-	else:
-		apply_central_force( 0.001*-0.02 * linear_velocity + 0.001*0.9 * input.length() * mass * maxForce * Vector3( sin( rotation.y ), 0.0, cos( rotation.y ) ));
+	if( linear_velocity.length() < maxSpeed ):# and deltaPosition2D.length() > 0.3):
+		apply_central_force( 0.01 * mass * maxForce * ( input.length() * ( 1.0 + 0*deltaPosition2D.length())) * Vector3( sin( rotation.y ), 0.0, cos( rotation.y ) ));
+	#else:
+		#apply_central_force( -linear_velocity + 0*input.length() * mass * maxForce * Vector3( sin( rotation.y ), 0.0, cos( rotation.y ) ));
 		
 	
 	var tf = get_global_transform()
