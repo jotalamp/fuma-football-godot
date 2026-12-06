@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796493115
+::res://::1796576314
 icon.png::CompressedTexture2D/CompressedTexture2D::2500736371740773537::1698874306::1795721443::1::::<><><>0<>0<>c3d2d98d68bb4658e0e82a60c52d40d4<>res://godot/imported/icon.png-487276ed1e3a0c39cad0279d744ee560.ctex::
 icon.svg::CompressedTexture2D/CompressedTexture2D::3575311167025591340::1791092589::1791099289::1::::<><><>0<>0<>21a4b7898803cbf76b4b7da77157600e<>res://godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 README.md::TextFile::-1::1795822018::0::1::::<><><>0<>0<><>::
@@ -89,7 +89,7 @@ info_text.gd::GDScript/GDScript::866694379021197557::1794689469::0::1::::<>Label
 main.gd::GDScript/GDScript::5111595987624600120::1792695739::0::1::::<>Node3D<><>0<>0<><>::
 ::res://pitch/::1792528046
 overlay.png::CompressedTexture2D/CompressedTexture2D::8495992335678626182::1699009357::1792528046::1::::<><><>0<>0<>aa06a43e186ab5dba34b9a5e49e22874<>res://godot/imported/overlay.png-8134b5177e33b9d05e4020eee04f2afa.ctex::
-::res://player/::1796423228
+::res://player/::1796508966
 active_ragdoll.gd::GDScript/GDScript::6750235136265118702::1795543642::0::1::::<>RigidBody3D<><>0<>0<><>::
 active_ragdoll.tscn::PackedScene/PackedScene::3443375516177125635::1794502627::0::1::::<><><>0<>0<><>::res://Example/assets/Azul.material<>res://Example/assets/Negro.material<>res://Example/assets/Blanco.material<>uid://dwudeyb6pvrvf::::res://addons/ActiveRGR/Scripts/CreateRagdoll.gd<>uid://rcqugt3jjnw::::res://addons/ActiveRGR/Scripts/RagdollBone.gd<>uid://4ko08t2wehpu::::res://addons/ActiveRGR/Scripts/ActiveRagdollJoint.gd
 active_ragdoll_2.tscn::PackedScene/PackedScene::4308711199390086128::1794585136::0::1::::<><><>0<>0<><>::res://Example/assets/Azul.material<>res://Example/assets/Negro.material<>res://Example/assets/Blanco.material<>uid://dwudeyb6pvrvf::::res://addons/ActiveRGR/Scripts/CreateRagdoll.gd<>uid://rcqugt3jjnw::::res://addons/ActiveRGR/Scripts/RagdollBone.gd<>uid://4ko08t2wehpu::::res://addons/ActiveRGR/Scripts/ActiveRagdollJoint.gd
@@ -113,7 +113,7 @@ physical_player.gd::GDScript/GDScript::4401678218480753812::1794161107::0::1::::
 physical_player_skin.gd::GDScript/GDScript::1981535252370002512::1794782809::0::1::::<>Node3D<><>0<>0<><>::
 physics_man.tscn::PackedScene/PackedScene::181896678952044667::1795525445::0::1::::<><><>0<>0<><>::uid://1oermf1ovxlr::::res://scenes/simple_move.gd<>uid://cwf436as2l5nq::::res://scenes/shoot_balls.gd<>uid://dkyrundou775s::::res://scenes/bowling_ball.tscn<>uid://bti4jrnurpbkg::::res://scenes/physical_animation.gd<>uid://t3gswc8g70os::::res://assets/models/axe_man/animations/catch2.res<>uid://b43rjc8mydkba::::res://assets/models/axe_man/animations/catch.res<>uid://cw58mibh6dscr::::res://assets/models/axe_man/animations/throw.res
 physics_man_2.tscn::PackedScene::7193661878473416054::1795817281::0::1::::<><><>0<>0<><>::uid://cer2x00cvr2pj::::res://scenes/simple_move.gd<>uid://bgeeykbfcrfo::::res://player/physical_animation.gd<>uid://qbha73wlwsa1::::res://player/FootballAnimations_05_Ch38_1001_Diffuse.png<>uid://d02b4cbetvc0b::::res://player/FootballAnimations_05_Ch38_1001_Glossiness.png<>uid://ddyqbftc6bwhs::::res://player/FootballAnimations_05_Ch38_1001_Normal.png<>uid://bc8eejf3vg3pk::::res://player/FootballAnimations_05_Ch38_1002_Diffuse.png<>uid://cnhaam45ics3q::::res://player/FootballAnimations_05_Ch38_1002_Normal.png<>uid://cbmwm11f1jai1::::res://player/animations/backwards.tres<>uid://cigd6d66ak5hn::::res://player/animations/forward.tres<>uid://g8qnbmpyc8h8::::res://player/animations/left.tres<>uid://bajewtw6r5jvd::::res://player/animations/right.tres<>uid://bnoqs67x5wfnv::::res://player/animations/tpose.tres<>uid://dnx66rgmom7k8::::res://player/gk_idle.tres<>uid://d0i1qgokhy61q::::res://player/animations/gk_catch.tres<>uid://edkbn05p6n3i::::res://player/animations/gk_scoop.tres
-player.gd::GDScript::4016213905698929502::1796423228::0::1::::Player<>RigidBody3D<><>0<>0<><>::
+player.gd::GDScript::4016213905698929502::1796508966::0::1::::Player<>RigidBody3D<><>0<>0<><>::
 player.tscn::PackedScene/PackedScene::3590904966392396900::1792530471::0::1::::<><><>0<>0<><>::uid://cpgf0yrg484en::::res://player/arrow.png
 players.gd::GDScript/GDScript::7164771168642206084::1792697317::0::1::::<>Node<><>0<>0<><>::
 player_2.tscn::PackedScene/PackedScene::4948958083400522323::1794503007::0::1::::<><><>0<>0<><>::uid://coukd8bfqc8fe::::res://player/FootballAnimations_05.glb

@@ -1,9 +1,9 @@
+Node
 Area3D
 Sprite2D
 Timer
 Label
 Node2D
-Node
 CollisionShape3D
 ShapeCast3D
 PinJoint3D

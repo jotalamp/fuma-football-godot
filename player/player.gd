@@ -26,6 +26,7 @@ var dribblePosition = Vector3()
 var verticalCamera = false
 var delta_position = Vector2()
 
+@onready var debug_draw: DebugDraw3D = %DebugDraw3D
 @onready var teamDatas = $"/root/Root/TeamDatas"
 @onready var cameras = $"/root/Root/Cameras"
 @onready var players = $"/root/Root/Players"
@@ -153,7 +154,7 @@ func isNearestPlayerToBall():
 	else:
 		return false
 	
-func _physics_process(delta):
+func _physics_process(_delta):
 	
 	# Increase max speed when pressing run button
 	maxSpeed = 4.5 + 4.5 * Input.get_action_strength("C1_Run")
@@ -193,21 +194,30 @@ func _physics_process(delta):
 	var inputAngle = atan2( input.y, input.x )
 	$"./Arrow".rotation = Vector3( $"./Arrow".rotation.x, inputAngle - rotation.y, $"./Arrow".rotation.z )
 		
-	var ballFuturePosition = ball.position + ball.linear_velocity * delta
+	var ballFuturePosition = ball.position + 0.2 * ball.linear_velocity
+	if %Debug.showDebugLines:
+		debug_draw.draw_line(ball.position, ballFuturePosition, Color.WHITE, 2.0)
 	var deltaPosition3D = position - ballFuturePosition
 	var deltaPosition2D = Vector2(deltaPosition3D.z,deltaPosition3D.x)
 		
 	# AI
 	#
-	#if (
+	if (
 			##isNearestPlayerToBall() 
 			##and abs( ball.position.z ) < 50.0
 			##false
 			##and 
 			#not controller().isSuperCancelPressed()
-			#and deltaPosition2D.length() < ballLockRange
+			#and 
+			deltaPosition2D.length() < ballLockRange
+			#and 
+			#ball.linear_velocity.length_squared() > 0.1
+			#and 
+			#deltaPosition2D.length() > 0.5
 			#and deltaPosition2D.length() > 0.7
-	#):
+	):
+		#input = deltaPosition2D#.normalized()
+		input = lerp( input, deltaPosition2D, 0.9*deltaPosition2D.limit_length().length() )
 		#if ( ( currentState == State.STATE_PREPARE_TO_KICK ) or ( currentState == State.STATE_KICK ) ):
 			#input = 3.0 * deltaPosition2D
 		#else:
@@ -222,10 +232,10 @@ func _physics_process(delta):
 				#input = lerp( deltaPosition2D, inputDirection2D, 0.6 )
 			#else: # input direction opposite to direction to ball
 				#input = lerp( deltaPosition2D, -inputDirection2D.normalized(), 1.0 )
-	#else:
+	else:
+		input = inputDirection2D
 		
-	input = inputDirection2D
-		
+	input = input.limit_length()
 	#direction = -get_global_transform().basis.x
 	
 	var targetAngle = atan2( input.y, input.x )
@@ -242,13 +252,14 @@ func _physics_process(delta):
 		deltaAngle += 2.0 * PI
 	
 	#if deltaPosition2D.length() > 0.1:
-	apply_torque( 0.001 * input.length() * mass * maxTurningTorque * (deltaAngle*abs(deltaAngle)) * Vector3.UP / ( linear_velocity.length() + 1.0 ) );
+	var turningTorque = 0.002 * input.length() * mass * maxTurningTorque * (deltaAngle*abs(deltaAngle)) * Vector3.UP / ( linear_velocity.length() + 2.0 )
+	apply_torque( turningTorque.limit_length(maxTurningTorque) );
 	
 	#if deltaAngle > 0.5 * PI:
 		#apply_central_force( -0.001*abs(deltaAngle) * mass * maxForce * input.length() * Vector3( sin( rotation.y ), 0.0, cos( rotation.y ) ));
 	
 	if( linear_velocity.length() < maxSpeed ):# and deltaPosition2D.length() > 0.3):
-		apply_central_force( 0.01 * mass * maxForce * ( input.length() * ( 1.0 + 0*deltaPosition2D.length())) * Vector3( sin( rotation.y ), 0.0, cos( rotation.y ) ));
+		apply_central_force( (0.02 * mass * maxForce * input.limit_length(0.7).length_squared() - 2.0*linear_velocity.length()) * Vector3( sin( rotation.y ), 0.0, cos( rotation.y ) ));
 	#else:
 		#apply_central_force( -linear_velocity + 0*input.length() * mass * maxForce * Vector3( sin( rotation.y ), 0.0, cos( rotation.y ) ));
 		

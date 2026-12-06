@@ -161,8 +161,8 @@ func _physics_process(delta):
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir = Input.get_vector("left", "right", "forward", "backward")
-	direction = (transform.basis * Vector3(input_dir.y, 0, -input_dir.x)).normalized()
+	var _input_dir = Input.get_vector("left", "right", "forward", "backward")
+	#direction = (transform.basis * Vector3(input_dir.y, 0, -input_dir.x)).normalized()
 	
 	var ball_pos = %Ball.global_position
 	var ball_future_pos = ball_pos + %Ball.linear_velocity
