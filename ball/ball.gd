@@ -6,7 +6,7 @@ var shooting = false
 var prepareToShoot = false
 
 @onready var debug_draw: DebugDraw3D = %DebugDraw3D
-@onready var players = $"/root/Root/TeamHome"
+@onready var players = $"/root/Root/Players"
 @onready var resetTimer = $"/root/Root/Scoreboard/ResetTimer"
 @export var nearestPlayer : Player
 
@@ -28,7 +28,7 @@ func _ready():
 
 func _process(_delta):
 	
-	#nearestPlayer = players.nearestPlayerToBall()
+	nearestPlayer = players.nearestPlayerToBall()
 	
 	var delta_position = nearestPlayer.position - position
 	
@@ -113,7 +113,7 @@ func _integrate_forces(state):
 	match currentResetState:
 		ResetState.RESET_TO_PLAYER:
 			#transform = nearestPlayer.global_transform
-			transform = %Player.global_transform
+			transform = players.selectedPlayer().global_transform
 			transform.origin += 2.0 * transform.basis.z + Vector3.UP
 			state.set_transform(transform)
 			linear_velocity = Vector3()

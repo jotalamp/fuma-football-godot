@@ -2,7 +2,8 @@ extends Node
 
 @onready var cameras = get_tree().get_nodes_in_group("cameras")
 #@onready var player = get_tree().get_nodes_in_group("Player")[0]
-@export var player : Node3D
+#@export var player : Node3D
+@onready var players = $"/root/Root/Players"
 var cameraNumber = 0
 const defaultCameraNumber = 2
 const CAMERA_NAMES := ["TV Camera", "Horizontal Camera", "Vertical Camera"]

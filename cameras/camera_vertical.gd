@@ -1,14 +1,14 @@
-
-	
 extends Camera3D
 
 @onready var ball = $"/root/Root/Ball"
-@export var player : RigidBody3D
+var player : RigidBody3D
+@onready var players = $"/root/Root/Players"
 @onready var targetPosition = ball.position
 
 func _physics_process(_delta):
-	targetPosition = 0.97 * targetPosition + 0.03 * player.position
-	targetPosition = %Player.position
+	player = players.selectedPlayer()
+	targetPosition = 0.99 * targetPosition + 0.01 * player.position
+	#targetPosition = player.position
 	position = targetPosition
 	position.y = 5.0
 	position.x += 15.0

@@ -30,7 +30,7 @@ var delta_position = Vector2()
 @onready var teamDatas = $"/root/Root/TeamDatas"
 @onready var cameras = $"/root/Root/Cameras"
 @onready var players = $"/root/Root/Players"
-@onready var ball = $"/root/Root/Ball"
+@export var ball : RigidBody3D
 #@onready var rightFoot = $"./Animations/RightFoot"
 @onready var shootHeightBar = $"./PowerBar/ShootHeightBar"
 @onready var shootPowerBar = $"./PowerBar/ShootPowerBar"
@@ -156,6 +156,9 @@ func isNearestPlayerToBall():
 	
 func _physics_process(_delta):
 	
+	if players.selectedPlayerNumber != playerID:
+		return
+	
 	# Increase max speed when pressing run button
 	maxSpeed = 4.5 + 4.5 * Input.get_action_strength("C1_Run")
 	
@@ -276,6 +279,9 @@ func _physics_process(_delta):
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	
+	if players.selectedPlayerNumber != playerID:
+		return
 	
 	# Super Cancel
 	#if controller().isSuperCancelPressed():

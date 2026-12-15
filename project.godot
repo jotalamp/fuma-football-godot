@@ -37,6 +37,11 @@ version_control/autoload_on_startup=true
 [global_group]
 
 posts="Football Goal Posts"
+players=""
+ball=""
+cameras=""
+controllers=""
+teamDatas=""
 
 [input]
 

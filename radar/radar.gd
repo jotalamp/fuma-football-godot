@@ -3,8 +3,8 @@ extends Control
 @export var dot_01 : TextureRect 
 @export var dot_02 : TextureRect 
 
-@onready var player = $"/root/Root/TeamHome/Player"
-@onready var player2 = $"/root/Root/TeamHome/Player"
+@onready var player = $"/root/Root/Players/TeamHome/Player"
+@onready var player2 = $"/root/Root/Players/TeamHome/Player2"
 @onready var ball = $"/root/Root/Ball"
 @onready var dot_ball = $"./Dot_Ball"
 @onready var dots = []
