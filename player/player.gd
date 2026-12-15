@@ -351,9 +351,9 @@ func _process(delta):
 	if Input.is_action_pressed( controller().getActionShoot() ):
 		currentState = State.STATE_PREPARE_TO_KICK
 		#stateMachine.travel("Kick_05")
-		$"./PowerBar/ShootPowerBar".value += delta * shootPowerRiseSpeed
+		$"./PowerBar/ShootPowerBar".value += shootPowerRiseSpeed
 	else:
-		$"./PowerBar/ShootPowerBar".value -= 0.1 * delta * shootPowerRiseSpeed
+		$"./PowerBar/ShootPowerBar".value -= 0.1 * shootPowerRiseSpeed
 	
 	$"./PowerBar/ShootHeightBar".value = 0.7 + 0.7*Input.get_action_strength("C1_ShootHeight+") - 0.3*Input.get_action_strength("C1_ShootHeight-")
 

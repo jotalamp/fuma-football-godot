@@ -1,7 +1,3 @@
-res://ball/ball.gd
-res://player/player.gd
 res://scenes/world.tscn
 res://ground/football_pitch.gdshader
-res://scenes/simple_move.gd
-res://debug/debug.gd
-res://main/main.gd
+res://player/player.gd
