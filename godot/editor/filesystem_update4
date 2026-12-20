@@ -1,7 +1,3 @@
-res://player/players.gd
+res://player/player.gd
 res://scenes/world.tscn
 res://ground/football_pitch.gdshader
-res://player/player_capsule.tscn
-res://cameras/camera_vertical.gd
-res://cameras/camera_horizontal.gd
-res://ball/ball.gd

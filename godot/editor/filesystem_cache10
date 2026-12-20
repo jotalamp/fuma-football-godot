@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797362475
+::res://::1797787687
 icon.png::CompressedTexture2D/CompressedTexture2D::2500736371740773537::1698874306::1795721443::1::::<><><>0<>0<>c3d2d98d68bb4658e0e82a60c52d40d4<>res://godot/imported/icon.png-487276ed1e3a0c39cad0279d744ee560.ctex::
 icon.svg::CompressedTexture2D/CompressedTexture2D::3575311167025591340::1791092589::1791099289::1::::<><><>0<>0<>21a4b7898803cbf76b4b7da77157600e<>res://godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 README.md::TextFile::-1::1795822018::0::1::::<><><>0<>0<><>::
@@ -61,17 +61,17 @@ infinite_grid_3d.gd::GDScript/GDScript::6726242829662658026::1786074439::0::1:::
 infinite_grid_3d.gdshader::Shader/Shader::1745010868698111999::1786074439::0::1::::<><><>0<>0<><>::
 infinite_grid_3d.tscn::PackedScene/PackedScene::6799971430889778100::1792530471::0::1::::<><><>0<>0<><>::uid://c23iibu16i6ws::::res://addons/infinite_grid/infinite_grid_3d.gd
 README.md::TextFile/TextFile::-1::1786074439::0::1::::<><><>0<>0<><>::
-::res://ball/::1797358710
+::res://ball/::1797364331
 ball2.tscn::PackedScene/PackedScene::2631361327659103850::1791111930::0::1::::<><><>0<>0<><>::uid://chi1n7lr2qmia::::res://resources/models/ball.glb
 Ball OBJ.obj::Mesh/Mesh::6388314801511660831::1451401177::1791112189::1::::<><><>0<>0<>f7668f5d4a961122b7a52ad968e4bfd3<>res://godot/imported/Ball OBJ.obj-4c7fcb9cc53958a761f759863786e445.mesh<*>res://godot/imported/Ball OBJ.obj-4c7fcb9cc53958a761f759863786e445.mesh::
-ball.gd::GDScript::5544058606441908664::1797358710::0::1::::<>RigidBody3D<><>0<>0<><>::
+ball.gd::GDScript::5544058606441908664::1797364331::0::1::::<>RigidBody3D<><>0<>0<><>::
 ball.tscn::PackedScene/PackedScene::5542459797447180220::1792530471::0::1::::<><><>0<>0<><>::uid://chi1n7lr2qmia::::res://resources/models/ball.glb<>uid://ck8t3nsx8jj0k::::res://ball/ball.gd
 Football.obj::Mesh/Mesh::4069489513876778849::1791112916::1791112920::1::::<><><>0<>0<>a0cb8204ff6910f695309b5df45db419<>res://godot/imported/Football.obj-df965c86eb1a0dcedbcd31a0b9b50c00.mesh<*>res://godot/imported/Football.obj-df965c86eb1a0dcedbcd31a0b9b50c00.mesh::
-::res://cameras/::1797362455
+::res://cameras/::1797364805
 cameras.gd::GDScript::6338965608524147826::1797361335::0::1::::<>Node<><>0<>0<><>::
-camera_horizontal.gd::GDScript/GDScript::6463448513495234583::1795543642::0::1::::<>Camera3D<><>0<>0<><>::
+camera_horizontal.gd::GDScript::6463448513495234583::1797363945::0::1::::<>Camera3D<><>0<>0<><>::
 camera_tv.gd::GDScript/GDScript::562593785297896218::1795543642::0::1::::<>Camera3D<><>0<>0<><>::
-camera_vertical.gd::GDScript::463533332960757990::1797362455::0::1::::<>Camera3D<><>0<>0<><>::
+camera_vertical.gd::GDScript::463533332960757990::1797364805::0::1::::<>Camera3D<><>0<>0<><>::
 ::res://controllers/::1793998926
 controller.gd::GDScript/GDScript::3081822204762890465::1793998926::0::1::::<>Node<><>0<>0<><>::
 Controller.tscn::PackedScene/PackedScene::5597777588154343928::1786737522::0::1::::<><><>0<>0<><>::uid://bj54fqvy5xlvt::::res://controllers/controller.gd
@@ -109,15 +109,15 @@ Material.material::StandardMaterial3D/StandardMaterial3D::-1::1698874305::0::1::
 Material_001.material::StandardMaterial3D/StandardMaterial3D::-1::1698874305::0::1::::<><><>0<>0<><>::res://Goal/net_02.png
 net01.png::CompressedTexture2D/CompressedTexture2D::8337018734204308544::1698874305::1792567998::1::::<><><>0<>0<>147a752a85e74bfdc13417ec6acf514c<>res://godot/imported/net01.png-db6ae487a69b378a2a773eade6fca098.s3tc.ctex::
 NetPole.tscn::PackedScene/PackedScene::690308780036815539::1698874305::0::1::::<><><>0<>0<><>::uid://d2mxl225dowgt::::res://CornerFlag/corner_flag.gd
-::res://ground/::1797356470
-football_pitch.gdshader::Shader::7040674172763191593::1797356470::0::1::::<><><>0<>0<><>::
+::res://ground/::1797362592
+football_pitch.gdshader::Shader::7040674172763191593::1797362592::0::1::::<><><>0<>0<><>::
 ::res://info/::1794689469
 info_text.gd::GDScript/GDScript::866694379021197557::1794689469::0::1::::<>Label<><>0<>0<><>::
 ::res://main/::1796593275
 main.gd::GDScript::5111595987624600120::1796593275::0::1::::<>Node3D<><>0<>0<><>::
 ::res://pitch/::1792528046
 overlay.png::CompressedTexture2D/CompressedTexture2D::8495992335678626182::1699009357::1792528046::1::::<><><>0<>0<>aa06a43e186ab5dba34b9a5e49e22874<>res://godot/imported/overlay.png-8134b5177e33b9d05e4020eee04f2afa.ctex::
-::res://player/::1797362252
+::res://player/::1797364659
 active_ragdoll.gd::GDScript/GDScript::6750235136265118702::1795543642::0::1::::<>RigidBody3D<><>0<>0<><>::
 active_ragdoll.tscn::PackedScene/PackedScene::3443375516177125635::1794502627::0::1::::<><><>0<>0<><>::res://Example/assets/Azul.material<>res://Example/assets/Negro.material<>res://Example/assets/Blanco.material<>uid://dwudeyb6pvrvf::::res://addons/ActiveRGR/Scripts/CreateRagdoll.gd<>uid://rcqugt3jjnw::::res://addons/ActiveRGR/Scripts/RagdollBone.gd<>uid://4ko08t2wehpu::::res://addons/ActiveRGR/Scripts/ActiveRagdollJoint.gd
 active_ragdoll_2.tscn::PackedScene/PackedScene::4308711199390086128::1794585136::0::1::::<><><>0<>0<><>::res://Example/assets/Azul.material<>res://Example/assets/Negro.material<>res://Example/assets/Blanco.material<>uid://dwudeyb6pvrvf::::res://addons/ActiveRGR/Scripts/CreateRagdoll.gd<>uid://rcqugt3jjnw::::res://addons/ActiveRGR/Scripts/RagdollBone.gd<>uid://4ko08t2wehpu::::res://addons/ActiveRGR/Scripts/ActiveRagdollJoint.gd
@@ -143,11 +143,11 @@ physics_man.tscn::PackedScene/PackedScene::181896678952044667::1795525445::0::1:
 physics_man_2.tscn::PackedScene::7193661878473416054::1795817281::0::1::::<><><>0<>0<><>::uid://cer2x00cvr2pj::::res://scenes/simple_move.gd<>uid://bgeeykbfcrfo::::res://player/physical_animation.gd<>uid://qbha73wlwsa1::::res://player/FootballAnimations_05_Ch38_1001_Diffuse.png<>uid://d02b4cbetvc0b::::res://player/FootballAnimations_05_Ch38_1001_Glossiness.png<>uid://ddyqbftc6bwhs::::res://player/FootballAnimations_05_Ch38_1001_Normal.png<>uid://bc8eejf3vg3pk::::res://player/FootballAnimations_05_Ch38_1002_Diffuse.png<>uid://cnhaam45ics3q::::res://player/FootballAnimations_05_Ch38_1002_Normal.png<>uid://cbmwm11f1jai1::::res://player/animations/backwards.tres<>uid://cigd6d66ak5hn::::res://player/animations/forward.tres<>uid://g8qnbmpyc8h8::::res://player/animations/left.tres<>uid://bajewtw6r5jvd::::res://player/animations/right.tres<>uid://bnoqs67x5wfnv::::res://player/animations/tpose.tres<>uid://dnx66rgmom7k8::::res://player/gk_idle.tres<>uid://d0i1qgokhy61q::::res://player/animations/gk_catch.tres<>uid://edkbn05p6n3i::::res://player/animations/gk_scoop.tres
 player.gd::GDScript::4016213905698929502::1797361203::0::1::::Player<>RigidBody3D<><>0<>0<><>::
 player.tscn::PackedScene/PackedScene::3590904966392396900::1792530471::0::1::::<><><>0<>0<><>::uid://cpgf0yrg484en::::res://player/arrow.png
-players.gd::GDScript::7164771168642206084::1797362252::0::1::::<>Node<><>0<>0<><>::
+players.gd::GDScript::7164771168642206084::1797364659::0::1::::<>Node<><>0<>0<><>::
 player_2.tscn::PackedScene/PackedScene::4948958083400522323::1794503007::0::1::::<><><>0<>0<><>::uid://coukd8bfqc8fe::::res://player/FootballAnimations_05.glb
 player_active_ragdoll.tscn::PackedScene::2863298659764621038::1797356678::0::1::::<><><>0<>0<><>::uid://cer2x00cvr2pj::::res://scenes/simple_move.gd<>uid://bgeeykbfcrfo::::res://player/physical_animation.gd<>uid://qbha73wlwsa1::::res://player/FootballAnimations_05_Ch38_1001_Diffuse.png<>uid://d02b4cbetvc0b::::res://player/FootballAnimations_05_Ch38_1001_Glossiness.png<>uid://ddyqbftc6bwhs::::res://player/FootballAnimations_05_Ch38_1001_Normal.png<>uid://bc8eejf3vg3pk::::res://player/FootballAnimations_05_Ch38_1002_Diffuse.png<>uid://cnhaam45ics3q::::res://player/FootballAnimations_05_Ch38_1002_Normal.png<>uid://cbmwm11f1jai1::::res://player/animations/backwards.tres<>uid://cigd6d66ak5hn::::res://player/animations/forward.tres<>uid://dlccda2yy2wt7::::res://player/animations/gk_catch4.tres<>uid://g8qnbmpyc8h8::::res://player/animations/left.tres<>uid://bajewtw6r5jvd::::res://player/animations/right.tres<>uid://bnoqs67x5wfnv::::res://player/animations/tpose.tres<>uid://dnx66rgmom7k8::::res://player/gk_idle.tres<>uid://edkbn05p6n3i::::res://player/animations/gk_scoop.tres
 player_animations.tscn::PackedScene/PackedScene::6653336678540173836::1795194287::0::1::::<><><>0<>0<><>::uid://coukd8bfqc8fe::::res://player/FootballAnimations_05.glb<>uid://ll3gvh3rdyx8::::res://player/FootballAnimations.gd<>uid://10ccaym3cdxe::::res://player/Jog_01.res
-player_capsule.tscn::PackedScene::5953418611425218000::1797361913::0::1::::<><><>0<>0<><>::uid://bxhqproqgqali::::res://player/player.gd<>uid://c116qonbt4kg7::::res://player/player_animations.tscn<>uid://cqakcx73oluf3::::res://player/shirt.tres<>uid://cbmwm11f1jai1::::res://player/animations/backwards.tres<>uid://cigd6d66ak5hn::::res://player/animations/forward.tres<>uid://g8qnbmpyc8h8::::res://player/animations/left.tres<>uid://bajewtw6r5jvd::::res://player/animations/right.tres<>uid://bnoqs67x5wfnv::::res://player/animations/tpose.tres<>uid://dnx66rgmom7k8::::res://player/gk_idle.tres<>uid://edkbn05p6n3i::::res://player/animations/gk_scoop.tres<>uid://cpgf0yrg484en::::res://player/arrow.png
+player_capsule.tscn::PackedScene::5953418611425218000::1797363673::0::1::::<><><>0<>0<><>::uid://bxhqproqgqali::::res://player/player.gd<>uid://c116qonbt4kg7::::res://player/player_animations.tscn<>uid://cqakcx73oluf3::::res://player/shirt.tres<>uid://cbmwm11f1jai1::::res://player/animations/backwards.tres<>uid://cigd6d66ak5hn::::res://player/animations/forward.tres<>uid://g8qnbmpyc8h8::::res://player/animations/left.tres<>uid://bajewtw6r5jvd::::res://player/animations/right.tres<>uid://bnoqs67x5wfnv::::res://player/animations/tpose.tres<>uid://dnx66rgmom7k8::::res://player/gk_idle.tres<>uid://edkbn05p6n3i::::res://player/animations/gk_scoop.tres<>uid://cpgf0yrg484en::::res://player/arrow.png
 player_physics_material.tres::PhysicsMaterial/PhysicsMaterial::601035802636850639::1795543664::0::1::::<><><>0<>0<><>::
 PowerBar.tscn::PackedScene::6759608831084488459::1795870245::0::1::::<><><>0<>0<><>::
 shirt.tres::StandardMaterial3D/StandardMaterial3D::5896474865872345550::1795194430::0::1::::<><><>0<>0<><>::
@@ -202,12 +202,12 @@ stadium_crowd01.png::CompressedTexture2D/CompressedTexture2D::457849965836467854
 stadium_greenish_floor.png::CompressedTexture2D/CompressedTexture2D::8216785378818770650::1791099831::1791099833::1::::<><><>0<>0<>044b71a1fbcc91230cd79bba5d093a3b<>res://godot/imported/stadium_greenish_floor.png-e2be1f92523eccf2b5fc7be47d9e97b4.s3tc.ctex::
 stadium_hekje.png::CompressedTexture2D/CompressedTexture2D::2836654423752502816::1791099831::1791099833::1::::<><><>0<>0<>ff26ef60c86f15573dc38431fb7120da<>res://godot/imported/stadium_hekje.png-36c2dc047330a7801837c35b9b29ba56.s3tc.ctex::
 stadium_lightgrey.png::CompressedTexture2D/CompressedTexture2D::8956147559240163750::1791099831::1791099832::1::::<><><>0<>0<>da9113314ebb6d44f9397552a5f1bc63<>res://godot/imported/stadium_lightgrey.png-22c62f9ab20c11288572d5fff87ab3ce.s3tc.ctex::
-::res://scenes/::1797362455
+::res://scenes/::1797365356
 node_3d.gd::GDScript/GDScript::7871055065588435126::1794694430::0::1::::<>Node3D<><>0<>0<><>::
 physical_animation.gd::GDScript/GDScript::2058673701847342870::1795527609::0::1::::<>Skeleton3D<><>0<>0<><>::
 simple_move.gd::GDScript::5090372947645352779::1796594734::0::1::::<>CharacterBody3D<><>0<>0<><>::
 skeleton_3d.gd::GDScript/GDScript::2793163263833920035::1794586617::0::1::::<>RefCounted<><>0<>0<><>::
-world.tscn::PackedScene::8264853463789805947::1797362455::0::1::::<><><>0<>0<><>::uid://ce3dienxqun3m::::res://main/main.gd<>uid://ck8t3nsx8jj0k::::res://ball/ball.gd<>uid://cfqfyt5b8c1cc::::res://scoreboard/scoreboard.gd<>uid://c347shudmgc4c::::res://addons/infinite_grid/infinite_grid_3d.tscn<>uid://ml3lhilnrrld::::res://info/info_text.gd<>uid://crwtf61yifuxl::::res://scoreboard/scoreboard.png<>uid://p5y1iy2warwc::::res://sounds/BallKicked_01.mp3<>uid://bx8j5r1r36iv6::::res://ball/Football.obj<>uid://iu1omg64igqa::::res://sounds/SPRTField_Ball kicked (ID 1044)_BSB.wav<>uid://dtbr0t42ve78u::::res://pitch/overlay.png<>uid://cwkv3qcwpjlve::::res://cameras/cameras.gd<>uid://iar3qdb0kpmg::::res://cameras/camera_tv.gd<>uid://d3pxk0pl7kvlm::::res://controllers/Controllers.tscn<>uid://cl0utxmipnucm::::res://controllers/Controller.tscn<>uid://cyc7b16fb4ixr::::res://cameras/camera_horizontal.gd<>uid://gusldf0n700a::::res://cameras/camera_vertical.gd<>uid://bxejaij4jf4q8::::res://Team/TeamDatas.tscn<>uid://d1edu5uo81eng::::res://radar/radar.gd<>uid://bvnf0godxhytr::::res://radar/radar_player_dot.tscn<>uid://c5qy0n012lfof::::res://Team/team.gd<>uid://dqxboo1vyqdj5::::res://radar/SoccerRadar02.png<>uid://dacwy76lsfs7u::::res://player/players.gd<>uid://cq2461soo57q7::::res://player/player_capsule.tscn<>uid://dkbgvahhfojcg::::res://goal/football_goal.tscn<>uid://365ergrn4yk8::::res://Team/team_data.gd<>uid://dxlqg72kn8yhv::::res://debug/debug.gd<>res://addons/debug_draw/debug_draw_3d.tscn
+world.tscn::PackedScene::8264853463789805947::1797365356::0::1::::<><><>0<>0<><>::uid://ce3dienxqun3m::::res://main/main.gd<>uid://ck8t3nsx8jj0k::::res://ball/ball.gd<>uid://cfqfyt5b8c1cc::::res://scoreboard/scoreboard.gd<>uid://c347shudmgc4c::::res://addons/infinite_grid/infinite_grid_3d.tscn<>uid://ml3lhilnrrld::::res://info/info_text.gd<>uid://crwtf61yifuxl::::res://scoreboard/scoreboard.png<>uid://p5y1iy2warwc::::res://sounds/BallKicked_01.mp3<>uid://bx8j5r1r36iv6::::res://ball/Football.obj<>uid://iu1omg64igqa::::res://sounds/SPRTField_Ball kicked (ID 1044)_BSB.wav<>uid://dtbr0t42ve78u::::res://pitch/overlay.png<>uid://cwkv3qcwpjlve::::res://cameras/cameras.gd<>uid://iar3qdb0kpmg::::res://cameras/camera_tv.gd<>uid://d3pxk0pl7kvlm::::res://controllers/Controllers.tscn<>uid://cl0utxmipnucm::::res://controllers/Controller.tscn<>uid://cyc7b16fb4ixr::::res://cameras/camera_horizontal.gd<>uid://gusldf0n700a::::res://cameras/camera_vertical.gd<>uid://bxejaij4jf4q8::::res://Team/TeamDatas.tscn<>uid://d1edu5uo81eng::::res://radar/radar.gd<>uid://bvnf0godxhytr::::res://radar/radar_player_dot.tscn<>uid://c5qy0n012lfof::::res://Team/team.gd<>uid://dqxboo1vyqdj5::::res://radar/SoccerRadar02.png<>uid://dacwy76lsfs7u::::res://player/players.gd<>uid://cq2461soo57q7::::res://player/player_capsule.tscn<>uid://dkbgvahhfojcg::::res://goal/football_goal.tscn<>uid://365ergrn4yk8::::res://Team/team_data.gd<>uid://dxlqg72kn8yhv::::res://debug/debug.gd<>res://addons/debug_draw/debug_draw_3d.tscn
 ::res://scoreboard/::1796331668
 scoreboard.gd::GDScript::5157163118036298734::1796331668::0::1::::<>Node2D<><>0<>0<><>::
 scoreboard.png::CompressedTexture2D/CompressedTexture2D::6012632241144285585::1699009359::1792853502::1::::<><><>0<>0<>b1a1dbe2a78bb3c0d3956c760338a1b9<>res://godot/imported/scoreboard.png-0877078b82aafbd48799e2b42be8fe08.ctex::

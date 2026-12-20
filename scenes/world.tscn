@@ -352,6 +352,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100000000, 0)
 [node name="Debug" type="Node" parent="." unique_id=1809642811]
 unique_name_in_owner = true
 script = ExtResource("44_eo1xk")
+showDebugLines = true
 
 [node name="DebugDraw3D" parent="Debug" unique_id=1790349531 instance=ExtResource("44_hi6a0")]
 unique_name_in_owner = true
